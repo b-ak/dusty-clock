@@ -1,16 +1,16 @@
-# Publishes the CLK Bluetooth sync page to GitHub Pages:
-#   https://b-ak.github.io/fluffy-engine/clk/
+# Publishes the Bluetooth sync page to GitHub Pages:
+#   https://b-ak.github.io/dusty-clock/
 # Web Bluetooth only works on https pages, which Pages provides.
 #
 # One-time setup: Settings > Pages > Build and deployment > Source: "GitHub Actions".
-name: Deploy CLK sync page
+name: Deploy sync page
 
 on:
   push:
     branches: [main]
     paths:
-      - hardware-designs/CLK/web/**
-      - .github/workflows/clk-sync-pages.yml
+      - web/**
+      - .github/workflows/pages.yml
   workflow_dispatch:
 
 permissions:
@@ -27,20 +27,15 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}clk/
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
-
-      - name: Assemble site
-        run: |
-          mkdir -p _site/clk
-          cp hardware-designs/CLK/web/index.html _site/clk/index.html
 
       - uses: actions/configure-pages@v6
 
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: _site
+          path: web
 
       - id: deployment
         uses: actions/deploy-pages@v5
